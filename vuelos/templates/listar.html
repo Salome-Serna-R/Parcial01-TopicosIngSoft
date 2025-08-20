@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Lista de Vuelos</h1>
+    <ul>
+        {% for Vuelo in vuelos %}
+            <li>
+                {{ Vuelo.id }} - 
+                {% if Vuelo.tipo == 'Internacional' %}
+                    <strong>{{ Vuelo.nombre }}</strong>
+                    - {{ Vuelo.tipo }} 
+                    - ${{ Vuelo.precio }}
+                {% else %}
+                    {{ Vuelo.nombre }}
+                    - {{ Vuelo.tipo }} 
+                    - <span style="color:blue">${{ Vuelo.precio }}</span>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

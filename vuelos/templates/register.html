@@ -1,12 +1,9 @@
-<!DOCTYPE html>
-<html>
-<head><title>Registrar Vuelo</title></head>
-<body>
+{% extends "base.html" %}
+{% block content %}
     <h1>Registrar Vuelo</h1>
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit">Registrar</button>
     </form>
-</body>
-</html>
+{% endblock %}
